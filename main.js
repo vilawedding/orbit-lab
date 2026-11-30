@@ -26,13 +26,27 @@
   $("momoQr").src =
     m.qrImage || `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(m.link)}`;
 
-  // Tabs
-  document.querySelectorAll(".tab").forEach((t) =>
-    t.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("hidden", p.id !== "panel-" + t.dataset.tab));
-    })
-  );
+  // Tabs (WAI-ARIA tabs pattern: roving tabindex + phím mũi tên / Home / End)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const selectTab = (t, focus) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on);
+      x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute("aria-controls")).classList.toggle("hidden", !on);
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", (e) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      selectTab(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  });
 
   // Collab
   $("collabTypes").innerHTML = C.collabTypes.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join("");
@@ -52,16 +66,41 @@
     .join("");
 
   // Copy
+  // navigator.clipboard chỉ có trên HTTPS/localhost → fallback execCommand (vd. mở qua IP LAN trên điện thoại)
+  const legacyCopy = (text) => {
+    const active = document.activeElement;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length); // iOS Safari
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    if (active) active.focus();
+    return ok;
+  };
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+    }
+    return legacyCopy(text);
+  };
+
   const toast = $("toast");
   let timer;
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 1600);
+  };
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-copy],[data-copy-from]");
     if (!btn) return;
     const text = btn.dataset.copy ?? $(btn.dataset.copyFrom).textContent;
-    try { await navigator.clipboard.writeText(text); } catch { return; }
-    toast.textContent = "Đã sao chép: " + text;
-    toast.classList.add("show");
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove("show"), 1600);
+    showToast((await copyText(text)) ? "Đã sao chép: " + text : "Không sao chép được, hãy chọn và sao chép thủ công");
   });
 })();
