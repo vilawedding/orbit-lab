@@ -3,7 +3,7 @@
 Static site (HTML/CSS/JS thuần, không cần build).
 
 ## Sửa thông tin
-Chỉ sửa `config.js`: email, ngân hàng (mã VietQR `bankId`, số TK, tên chủ TK), PayPal, link social, nội dung chuyển khoản gợi ý.
+Chỉ sửa `config.js`: email, ngân hàng (mã VietQR `bankId`, số TK, tên chủ TK), MoMo (SĐT, tên, link me.momo.vn hoặc ảnh QR), link social, nội dung chuyển khoản gợi ý.
 QR tự tạo qua `img.vietqr.io`; muốn dùng ảnh QR riêng thì bỏ vào `assets/qr.png` và set `qrImage: "assets/qr.png"`.
 
 ## Chạy local

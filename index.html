@@ -37,7 +37,7 @@
       <h2>Ủng hộ kênh</h2>
       <div class="tabs" role="tablist">
         <button class="tab active" data-tab="bank" role="tab">Ngân hàng <small>VietQR</small></button>
-        <button class="tab" data-tab="paypal" role="tab" id="paypalTab">PayPal <small>Quốc tế</small></button>
+        <button class="tab" data-tab="momo" role="tab">MoMo <small>Ví điện tử</small></button>
       </div>
 
       <div class="panel" id="panel-bank">
@@ -58,9 +58,19 @@
         <ul class="notes" id="notes"></ul>
       </div>
 
-      <div class="panel hidden" id="panel-paypal">
-        <p>Ủng hộ từ nước ngoài qua PayPal.</p>
-        <a class="btn" id="paypalLink" target="_blank" rel="noopener">Ủng hộ qua PayPal</a>
+      <div class="panel hidden" id="panel-momo">
+        <div class="bank-grid">
+          <div class="qr-wrap">
+            <img id="momoQr" alt="Mã QR MoMo" />
+            <p class="muted">Quét bằng app MoMo</p>
+          </div>
+          <dl class="details">
+            <div><dt>Ví</dt><dd>MoMo</dd></div>
+            <div><dt>Chủ ví</dt><dd id="momoName"></dd></div>
+            <div><dt>Số điện thoại</dt><dd><span id="momoPhone"></span><button class="copy" data-copy-from="momoPhone">Sao chép</button></dd></div>
+          </dl>
+        </div>
+        <p class="muted" style="margin-top:20px">Có thể dùng các nội dung gợi ý ở tab Ngân hàng làm lời nhắn MoMo.</p>
       </div>
     </section>
 

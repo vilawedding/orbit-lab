@@ -19,9 +19,12 @@
     .map((n) => `<li><button data-copy="${n.replace(/"/g, "&quot;")}">${n}</button></li>`)
     .join("");
 
-  // PayPal
-  if (C.paypal) $("paypalLink").href = C.paypal;
-  else $("paypalTab").remove();
+  // MoMo
+  const m = C.momo;
+  $("momoName").textContent = m.name;
+  $("momoPhone").textContent = m.phone;
+  $("momoQr").src =
+    m.qrImage || `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(m.link)}`;
 
   // Tabs
   document.querySelectorAll(".tab").forEach((t) =>

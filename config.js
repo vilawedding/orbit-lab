@@ -13,7 +13,12 @@ window.ORBIT = {
     qrImage: ""                    // để trống = tự tạo QR qua img.vietqr.io; hoặc "assets/qr.png"
   },
 
-  paypal: "https://paypal.me/orbitlab", // TODO, để "" nếu không dùng
+  momo: {
+    phone: "0900000000",          // TODO
+    name: "NGUYEN VAN A",         // TODO
+    link: "https://me.momo.vn/orbitlab", // TODO link nhận tiền MoMo (để tự tạo QR)
+    qrImage: ""                   // hoặc "assets/momo-qr.png" (ảnh QR tải từ app MoMo)
+  },
 
   socials: {
     youtube: "https://www.youtube.com/@orbit-lab",   // TODO
