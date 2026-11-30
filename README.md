@@ -1,0 +1,15 @@
+# Orbit Lab — Liên hệ & Ủng hộ
+
+Static site (HTML/CSS/JS thuần, không cần build).
+
+## Sửa thông tin
+Chỉ sửa `config.js`: email, ngân hàng (mã VietQR `bankId`, số TK, tên chủ TK), PayPal, link social, nội dung chuyển khoản gợi ý.
+QR tự tạo qua `img.vietqr.io`; muốn dùng ảnh QR riêng thì bỏ vào `assets/qr.png` và set `qrImage: "assets/qr.png"`.
+
+## Chạy local
+```bash
+npx serve .   # hoặc: python3 -m http.server
+```
+
+## Deploy
+Vercel / Netlify / GitHub Pages / Cloudflare Pages — trỏ thẳng vào thư mục gốc.

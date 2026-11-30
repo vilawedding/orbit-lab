@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Liên hệ & Ủng hộ — Orbit Lab</title>
+  <meta name="description" content="Hợp tác, tài trợ và ủng hộ kênh Orbit Lab." />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Liên hệ & Ủng hộ — Orbit Lab" />
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28" /><span data-name>Orbit Lab</span></a>
+    <nav>
+      <a href="#collab">Hợp tác</a>
+      <a class="btn btn-sm" href="#donate">Ủng hộ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Liên hệ</p>
+      <h1>Ủng hộ & hợp tác cùng <span data-name>Orbit Lab</span></h1>
+      <p class="lead">Mọi đóng góp của bạn là nguồn động lực lớn để <span data-name>Orbit Lab</span> tiếp tục làm những video khoa học chỉn chu.</p>
+      <div class="actions">
+        <a class="btn" href="#donate">Ủng hộ kênh</a>
+        <a class="btn btn-ghost" href="#collab">Hợp tác, tài trợ</a>
+      </div>
+    </section>
+
+    <!-- ỦNG HỘ -->
+    <section id="donate" class="card">
+      <h2>Ủng hộ kênh</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="bank" role="tab">Ngân hàng <small>VietQR</small></button>
+        <button class="tab" data-tab="paypal" role="tab" id="paypalTab">PayPal <small>Quốc tế</small></button>
+      </div>
+
+      <div class="panel" id="panel-bank">
+        <div class="bank-grid">
+          <div class="qr-wrap">
+            <img id="qr" alt="Mã QR chuyển khoản" />
+            <p class="muted">Quét bằng bất kỳ app ngân hàng nào</p>
+          </div>
+          <dl class="details">
+            <div><dt>Ngân hàng</dt><dd id="bankName"></dd></div>
+            <div><dt>Chủ tài khoản</dt><dd id="accName"></dd></div>
+            <div><dt>Số tài khoản</dt><dd><span id="accNo"></span><button class="copy" data-copy-from="accNo">Sao chép</button></dd></div>
+          </dl>
+        </div>
+
+        <h3>Nội dung chuyển khoản gợi ý</h3>
+        <p class="muted">Bấm để sao chép — chủ đề được gợi ý nhiều sẽ được ưu tiên làm video.</p>
+        <ul class="notes" id="notes"></ul>
+      </div>
+
+      <div class="panel hidden" id="panel-paypal">
+        <p>Ủng hộ từ nước ngoài qua PayPal.</p>
+        <a class="btn" id="paypalLink" target="_blank" rel="noopener">Ủng hộ qua PayPal</a>
+      </div>
+    </section>
+
+    <!-- HỢP TÁC -->
+    <section id="collab" class="card">
+      <h2>Hợp tác, tài trợ</h2>
+      <p class="lead">Nhãn hàng, tổ chức giáo dục hay nhà sáng tạo muốn làm việc cùng kênh — gửi email kèm mô tả ngắn, mình sẽ phản hồi sớm.</p>
+      <div class="grid3" id="collabTypes"></div>
+      <div class="mail">
+        <a class="btn" id="mailBtn">Gửi email</a>
+        <span class="mono" id="mailText"></span>
+        <button class="copy" data-copy-from="mailText">Sao chép</button>
+      </div>
+    </section>
+
+    <!-- THEO DÕI -->
+    <section class="follow">
+      <h2>Theo dõi <span data-name>Orbit Lab</span></h2>
+      <div class="socials" id="socials"></div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> <span data-name>Orbit Lab</span></footer>
+  <div class="toast" id="toast">Đã sao chép</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
