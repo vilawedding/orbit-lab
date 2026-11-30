@@ -14,15 +14,22 @@
     b.qrImage ||
     `https://img.vietqr.io/image/${b.bankId}-${b.accountNo}-qr_only.png?accountName=${encodeURIComponent(b.accountName)}&addInfo=${encodeURIComponent(C.channelName + " co len")}`;
 
-  // Suggested notes
-  $("notes").innerHTML = C.suggestedNotes
-    .map((n) => `<li><button data-copy="${n.replace(/"/g, "&quot;")}">${n}</button></li>`)
+  // Suggested notes: hiển thị có dấu, sao chép bản không dấu (nhiều app ngân hàng không nhận nội dung có dấu)
+  const stripAccents = (s) =>
+    s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+  const shuffled = [...C.suggestedNotes];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  $("notes").innerHTML = shuffled
+    .map((n) => `<li><button data-copy="${stripAccents(n).replace(/"/g, "&quot;")}">${n}</button></li>`)
     .join("");
 
   // MoMo
   const m = C.momo;
   $("momoName").textContent = m.name;
-  $("momoPhone").textContent = m.phone;
+  $("momoAccount").textContent = m.accountNo;
   $("momoQr").src =
     m.qrImage || `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(m.link)}`;
 

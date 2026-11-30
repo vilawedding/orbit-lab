@@ -37,7 +37,7 @@
     <section class="hero">
       <p class="eyebrow">Liên hệ</p>
       <h1>Ủng hộ & hợp tác cùng <span data-name>Orbit Lab</span></h1>
-      <p class="lead">Mọi đóng góp của bạn là nguồn động lực lớn để <span data-name>Orbit Lab</span> tiếp tục làm những video khoa học chỉn chu.</p>
+      <p class="lead">Mọi đóng góp của bạn là nguồn động lực lớn để Team <span data-name>Orbit Lab</span> phát triển. Xin cảm ơn sự hỗ trợ từ bạn! ❤️</p>
       <div class="actions">
         <a class="btn" href="#donate">Ủng hộ kênh</a>
         <a class="btn btn-ghost" href="#collab">Hợp tác, tài trợ</a>
@@ -48,8 +48,14 @@
     <section id="donate" class="card">
       <h2>Ủng hộ kênh</h2>
       <div class="tabs" role="tablist" aria-label="Phương thức ủng hộ">
-        <button class="tab active" type="button" id="tab-bank" role="tab" aria-selected="true" aria-controls="panel-bank">Ngân hàng <small>VietQR</small></button>
-        <button class="tab" type="button" id="tab-momo" role="tab" aria-selected="false" aria-controls="panel-momo" tabindex="-1">MoMo <small>Ví điện tử</small></button>
+        <button class="tab active" type="button" id="tab-bank" role="tab" aria-selected="true" aria-controls="panel-bank">
+          <span class="tab-icon tab-icon-bank" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></span>
+          <span class="tab-text">Ngân hàng <small>VietQR</small></span>
+        </button>
+        <button class="tab" type="button" id="tab-momo" role="tab" aria-selected="false" aria-controls="panel-momo" tabindex="-1">
+          <img class="tab-icon" src="assets/momo-logo.png" alt="" width="32" height="32" />
+          <span class="tab-text">MoMo <small>Ví điện tử</small></span>
+        </button>
       </div>
 
       <div class="panel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank">
@@ -79,7 +85,7 @@
           <dl class="details">
             <div><dt>Ví</dt><dd>MoMo</dd></div>
             <div><dt>Chủ ví</dt><dd id="momoName"></dd></div>
-            <div><dt>Số điện thoại</dt><dd><span id="momoPhone"></span><button class="copy" data-copy-from="momoPhone">Sao chép</button></dd></div>
+            <div><dt>Số tài khoản</dt><dd><span id="momoAccount"></span><button class="copy" data-copy-from="momoAccount">Sao chép</button></dd></div>
           </dl>
         </div>
         <p class="muted" style="margin-top:20px">Có thể dùng các nội dung gợi ý ở tab Ngân hàng làm lời nhắn MoMo.</p>

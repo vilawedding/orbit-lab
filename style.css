@@ -52,13 +52,21 @@ h3 { font-size: 17px; margin: 32px 0 4px; }
   padding: clamp(20px, 4vw, 36px); margin-top: 28px; scroll-margin-top: 80px;
 }
 
-.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
-.tab {
-  background: none; border: 0; color: var(--muted); padding: 8px 16px; border-radius: 999px;
-  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; max-width: 440px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-bottom: 24px;
 }
-.tab small { font-weight: 400; opacity: .7; margin-left: 4px; }
+.tab {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: none; border: 0; color: var(--muted); padding: 8px 18px 8px 8px; border-radius: 999px;
+  font: inherit; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: left;
+  cursor: pointer; white-space: nowrap;
+}
+.tab small { display: block; font-size: 12px; font-weight: 400; opacity: .7; }
 .tab.active { background: var(--fg); color: var(--bg); }
+.tab-icon { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.tab-icon-bank { display: grid; place-items: center; background: #e8f0fe; color: #1d4ed8; }
+.tab-icon-bank svg { width: 20px; height: 20px; fill: currentColor; }
 .hidden { display: none; }
 
 .bank-grid { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
@@ -78,7 +86,7 @@ h3 { font-size: 17px; margin: 32px 0 4px; }
 .notes { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .notes li button {
   background: #0d0d0d; color: var(--fg); border: 1px solid var(--line); border-radius: 999px;
-  padding: 8px 14px; font: 14px ui-monospace, Menlo, monospace; cursor: pointer;
+  padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer;
 }
 .notes li button:hover { border-color: #666; }
 
@@ -87,6 +95,7 @@ h3 { font-size: 17px; margin: 32px 0 4px; }
 .grid3 b { display: block; margin-bottom: 4px; }
 .grid3 p { margin: 0; color: var(--muted); font-size: 14px; }
 .mail { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.mail .mono { overflow-wrap: anywhere; }
 
 .follow { text-align: center; padding-top: 64px; }
 .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
@@ -105,6 +114,12 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 32px
   font-weight: 600; opacity: 0; pointer-events: none; transition: .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 420px) {
+  /* màn hẹp: icon nằm trên chữ để 2 tab không tràn ngang */
+  .tabs { border-radius: 18px; }
+  .tab { flex-direction: column; gap: 6px; padding: 10px 6px; border-radius: 14px; text-align: center; }
+}
 
 @media (max-width: 640px) {
   .bank-grid { grid-template-columns: 1fr; justify-items: center; }

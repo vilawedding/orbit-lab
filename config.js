@@ -3,38 +3,40 @@ window.ORBIT = {
   channelName: "Orbit Lab",
   tagline: "Khoa học, vũ trụ và animation",
 
-  email: "orbitlab.work@gmail.com", // TODO: email hợp tác / tài trợ
+  email: "orbitlaboratory.work@gmail.com", // email hợp tác / tài trợ
 
+  // LƯU Ý: file này public (trình duyệt tải về, GitHub hiển thị) → KHÔNG dùng số TK trùng số điện thoại.
   bank: {
-    bankId: "TPB",                 // mã ngân hàng VietQR: TPB, VCB, MB, TCB, ACB...
-    bankName: "TPBank",
-    accountNo: "00000000000",      // TODO
-    accountName: "NGUYEN VAN A",   // TODO (in hoa, không dấu)
-    qrImage: ""                    // để trống = tự tạo QR qua img.vietqr.io; hoặc "assets/qr.png"
+    bankId: "963388",              // BIN VietQR (963388 = Timo) — chỉ dùng khi qrImage trống
+    bankName: "Timo Digital Bank by BVBank",
+    accountNo: "9021165274299",
+    accountName: "NGUYEN VIET VINH", // in hoa, không dấu
+    qrImage: "assets/bank-qr.png"  // QR tạo lại từ đúng payload VietQR của Timo; để trống = tự tạo qua img.vietqr.io
   },
 
   momo: {
-    phone: "0900000000",          // TODO
-    name: "NGUYEN VAN A",         // TODO
-    link: "https://me.momo.vn/orbitlab", // TODO link nhận tiền MoMo (để tự tạo QR)
-    qrImage: ""                   // hoặc "assets/momo-qr.png" (ảnh QR tải từ app MoMo)
+    accountNo: "PSP2633414900000118", // số tài khoản ví MoMo (VietQR), không phải SĐT
+    name: "NGUYEN VIET VINH",
+    link: "",                     // link me.momo.vn (chỉ dùng khi qrImage trống)
+    qrImage: "assets/momo-qr.png" // QR tạo lại từ đúng payload VietQR của ví MoMo
   },
 
   socials: {
-    youtube: "https://www.youtube.com/@orbit-lab",   // TODO
-    tiktok: "https://www.tiktok.com/@orbit.lab",     // TODO
-    facebook: "https://www.facebook.com/orbitlab"    // TODO
+    youtube: "https://www.youtube.com/channel/UCLi6vJrGEJB2RbKhcGmfvUA?sub_confirmation=1", // ?sub_confirmation=1 → hiện popup "Đăng ký kênh"
+    tiktok: "https://www.tiktok.com/@orbit_laboratory",
+    facebook: "https://www.facebook.com/people/ORBIT-LAB/61597153224343/"
   },
 
-  // Nội dung chuyển khoản gợi ý (bấm để copy)
+  // Nội dung chuyển khoản gợi ý: viết có dấu để hiển thị; khi bấm sao chép sẽ tự bỏ dấu (app ngân hàng).
+  // Thứ tự được xáo ngẫu nhiên mỗi lần tải trang.
   suggestedNotes: [
-    "Orbit Lab co len",
-    "Video tiep theo ve ho den",
-    "Video tiep theo ve thuyet tuong doi",
-    "Video tiep theo ve vu tru mo rong",
-    "Video tiep theo ve co hoc luong tu",
-    "Video tiep theo ve sao neutron",
-    "Moi animator ly ca phe"
+    "Orbit Lab cố lên",
+    "Video tiếp theo về hố đen",
+    "Video tiếp theo về thuyết tương đối",
+    "Video tiếp theo về vũ trụ mở rộng",
+    "Video tiếp theo về cơ học lượng tử",
+    "Video tiếp theo về sao neutron",
+    "Mời animator ly cà phê"
   ],
 
   collabTypes: [
